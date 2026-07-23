@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#ffffff"/>
+  <clipPath id="leftHalf">
+    <rect x="6" y="6" width="56" height="116" rx="18"/>
+  </clipPath>
+  <clipPath id="rightHalf">
+    <rect x="70" y="6" width="52" height="116" rx="18"/>
+  </clipPath>
+  <image href="sasham-logo.png" x="8" y="35" width="52" height="58" preserveAspectRatio="xMidYMid meet" clip-path="url(#leftHalf)"/>
+  <image href="shamamas-delight-logo.png" x="70" y="8" width="52" height="112" preserveAspectRatio="xMidYMid meet" clip-path="url(#rightHalf)"/>
+  <path d="M66 20v88" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+</svg>

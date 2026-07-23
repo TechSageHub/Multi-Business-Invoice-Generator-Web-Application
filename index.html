@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional invoice generator for Sasham Catering Service and Shamama's Delight. Create, preview, and export invoices instantly.">
+    <title>Invoice Generator — Sasham & Shamama's Delight</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════════
+         WELCOME / BUSINESS SELECTION SCREEN
+    ═══════════════════════════════════════════════════ -->
+    <section id="welcomeScreen" class="welcome-screen">
+        <div class="welcome-backdrop">
+            <div class="backdrop-pattern"></div>
+        </div>
+        <div class="welcome-content">
+            <div class="welcome-header">
+                <div class="welcome-icon-ring">
+                    <i class="bi bi-receipt-cutoff"></i>
+                </div>
+                <h1 class="welcome-title">Invoice Generator</h1>
+                <p class="welcome-subtitle">Create professional invoices in seconds</p>
+            </div>
+
+            <div class="business-selector">
+                <h2 class="selector-label">Select Your Business</h2>
+                <div class="business-cards">
+                    <!-- Sasham Card -->
+                    <button class="business-card" data-business="sasham" id="btnSasham">
+                        <div class="business-card-glow"></div>
+                        <div class="business-card-inner">
+                            <div class="business-logo-wrap">
+                                <img src="assets/sasham-logo.png" alt="Sasham Catering Service Logo" class="business-logo">
+                            </div>
+                            <h3 class="business-card-name">Sasham</h3>
+                            <p class="business-card-tagline">Catering Service</p>
+                            <span class="business-card-arrow">
+                                <i class="bi bi-arrow-right-circle-fill"></i>
+                            </span>
+                        </div>
+                    </button>
+
+                    <!-- Shamama's Delight Card -->
+                    <button class="business-card" data-business="shamamas" id="btnShamamas">
+                        <div class="business-card-glow"></div>
+                        <div class="business-card-inner">
+                            <div class="business-logo-wrap">
+                                <img src="assets/shamamas-delight-logo.png" alt="Shamama's Delight Logo" class="business-logo shamamas-logo">
+                            </div>
+                            <h3 class="business-card-name">Shamama's Delight</h3>
+                            <p class="business-card-tagline">Delighting Your Taste Buds</p>
+                            <span class="business-card-arrow">
+                                <i class="bi bi-arrow-right-circle-fill"></i>
+                            </span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <p class="welcome-footer">
+                <i class="bi bi-shield-check"></i> Your data stays on your device
+            </p>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════
+         MAIN APPLICATION
+    ═══════════════════════════════════════════════════ -->
+    <main id="appMain" class="app-main hidden">
+
+        <!-- Top Navigation Bar -->
+        <header class="app-header">
+            <div class="header-left">
+                <button class="btn-back" id="btnBack" title="Change Business">
+                    <i class="bi bi-arrow-left-short"></i>
+                </button>
+                <div class="header-brand" id="headerBrand">
+                    <img src="" alt="" class="header-brand-logo" id="headerLogo">
+                    <span class="header-brand-name" id="headerBusinessName"></span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="btn-action btn-new" id="btnNewInvoice" title="New Invoice">
+                    <i class="bi bi-plus-lg"></i>
+                    <span>New Invoice</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Container -->
+        <div class="dashboard">
+            <!-- ─────────────────────────────────────────
+                 LEFT: INVOICE FORM
+            ───────────────────────────────────────── -->
+            <section class="form-panel" id="formPanel">
+                <div class="panel-header">
+                    <h2><i class="bi bi-pencil-square"></i> Invoice Details</h2>
+                </div>
+
+                <!-- Customer Information -->
+                <div class="form-card">
+                    <div class="form-card-header">
+                        <i class="bi bi-person-badge"></i>
+                        <h3>Customer Information</h3>
+                    </div>
+                    <div class="form-card-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerName">Customer Name <span class="required">*</span></label>
+                                <div class="input-icon-wrap">
+                                    <i class="bi bi-person"></i>
+                                    <input type="text" id="customerName" placeholder="Enter customer name" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerPhone">Phone Number</label>
+                                <div class="input-icon-wrap">
+                                    <i class="bi bi-telephone"></i>
+                                    <input type="tel" id="customerPhone" placeholder="e.g. 08012345678">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerAddress">Address <span class="optional">(optional)</span></label>
+                            <div class="input-icon-wrap">
+                                <i class="bi bi-geo-alt"></i>
+                                <input type="text" id="customerAddress" placeholder="Customer address">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoice Details -->
+                <div class="form-card">
+                    <div class="form-card-header">
+                        <i class="bi bi-file-earmark-text"></i>
+                        <h3>Invoice Details</h3>
+                    </div>
+                    <div class="form-card-body">
+                        <div class="form-row form-row-3">
+                            <div class="form-group">
+                                <label for="invoiceNumber">Invoice Number</label>
+                                <div class="input-icon-wrap">
+                                    <i class="bi bi-hash"></i>
+                                    <input type="text" id="invoiceNumber" placeholder="INV-0001">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="invoiceDate">Invoice Date</label>
+                                <div class="input-icon-wrap">
+                                    <i class="bi bi-calendar3"></i>
+                                    <input type="date" id="invoiceDate">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="dueDate">Due Date <span class="optional">(optional)</span></label>
+                                <div class="input-icon-wrap">
+                                    <i class="bi bi-calendar-check"></i>
+                                    <input type="date" id="dueDate">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Line Items -->
+                <div class="form-card">
+                    <div class="form-card-header">
+                        <i class="bi bi-bag-check"></i>
+                        <h3>Items / Services</h3>
+                    </div>
+                    <div class="form-card-body items-card-body">
+                        <!-- Items Table (Desktop) -->
+                        <div class="items-table-wrap">
+                            <table class="items-table" id="itemsTable">
+                                <thead>
+                                    <tr>
+                                        <th class="col-desc">Description</th>
+                                        <th class="col-qty">Qty</th>
+                                        <th class="col-price">Unit Price (₦)</th>
+                                        <th class="col-total">Total (₦)</th>
+                                        <th class="col-action"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="itemsBody">
+                                    <!-- Rows injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <button class="btn-add-item" id="btnAddItem">
+                            <i class="bi bi-plus-circle"></i>
+                            <span>Add Item</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Extras: Workmanship, Discount, Delivery, Tax -->
+                <div class="form-card">
+                    <div class="form-card-header">
+                        <i class="bi bi-calculator"></i>
+                        <h3>Additional Charges</h3>
+                    </div>
+                    <div class="form-card-body">
+                        <div class="form-row form-row-2">
+                            <div class="form-group">
+                                <label for="workmanship">Workmanship (₦) <span class="optional">(optional)</span></label>
+                                <div class="input-icon-wrap">
+                                    <i class="bi bi-tools"></i>
+                                    <input type="number" id="workmanship" placeholder="0" min="0" step="any">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="deliveryFee">Delivery Fee (₦) <span class="optional">(optional)</span></label>
+                                <div class="input-icon-wrap">
+                                    <i class="bi bi-truck"></i>
+                                    <input type="number" id="deliveryFee" placeholder="0" min="0" step="any">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row form-row-2">
+                            <div class="form-group">
+                                <label for="discount">Discount (₦) <span class="optional">(optional)</span></label>
+                                <div class="input-icon-wrap">
+                                    <i class="bi bi-tag"></i>
+                                    <input type="number" id="discount" placeholder="0" min="0" step="any">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="taxRate">Tax % <span class="optional">(optional)</span></label>
+                                <div class="input-icon-wrap">
+                                    <i class="bi bi-percent"></i>
+                                    <input type="number" id="taxRate" placeholder="0" min="0" max="100" step="any">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Signature Upload -->
+                <div class="form-card">
+                    <div class="form-card-header">
+                        <i class="bi bi-pen"></i>
+                        <h3>Signature</h3>
+                    </div>
+                    <div class="form-card-body">
+                        <div class="form-group">
+                            <label>Upload Signature Image <span class="optional">(optional)</span></label>
+                            <div class="signature-upload-area" id="signatureUploadArea">
+                                <input type="file" id="signatureInput" accept="image/*" class="file-input-hidden">
+                                <div class="signature-upload-placeholder" id="signaturePlaceholder">
+                                    <i class="bi bi-cloud-arrow-up"></i>
+                                    <p>Click or drag to upload signature</p>
+                                    <span>PNG, JPG — transparent background recommended</span>
+                                </div>
+                                <div class="signature-upload-preview hidden" id="signaturePreviewWrap">
+                                    <img src="" alt="Signature" id="signaturePreviewImg">
+                                    <button class="btn-remove-signature" id="btnRemoveSignature" title="Remove signature">
+                                        <i class="bi bi-x-circle-fill"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="form-card">
+                    <div class="form-card-header">
+                        <i class="bi bi-chat-left-text"></i>
+                        <h3>Notes</h3>
+                    </div>
+                    <div class="form-card-body">
+                        <div class="form-group">
+                            <label for="invoiceNotes">Additional Notes <span class="optional">(optional)</span></label>
+                            <textarea id="invoiceNotes" rows="3" placeholder="Payment instructions, special terms, etc."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Export Buttons (Mobile) -->
+                <div class="export-bar mobile-export">
+                    <button class="btn-export btn-pdf" id="btnPdfMobile">
+                        <i class="bi bi-file-earmark-pdf"></i> Download PDF
+                    </button>
+                    <button class="btn-export btn-img" id="btnImgMobile">
+                        <i class="bi bi-image"></i> Download Image
+                    </button>
+                    <button class="btn-export btn-print" id="btnPrintMobile">
+                        <i class="bi bi-printer"></i> Print
+                    </button>
+                </div>
+            </section>
+
+            <!-- ─────────────────────────────────────────
+                 RIGHT: LIVE INVOICE PREVIEW
+            ───────────────────────────────────────── -->
+            <section class="preview-panel" id="previewPanel">
+                <div class="panel-header preview-panel-header">
+                    <h2><i class="bi bi-eye"></i> Live Preview</h2>
+                    <div class="export-bar desktop-export">
+                        <button class="btn-export btn-pdf" id="btnPdf" title="Download as PDF">
+                            <i class="bi bi-file-earmark-pdf"></i> <span>PDF</span>
+                        </button>
+                        <button class="btn-export btn-img" id="btnImg" title="Download as Image">
+                            <i class="bi bi-image"></i> <span>Image</span>
+                        </button>
+                        <button class="btn-export btn-print" id="btnPrint" title="Print Invoice">
+                            <i class="bi bi-printer"></i> <span>Print</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="preview-scroll">
+                    <!-- The actual invoice that gets exported -->
+                    <div class="invoice-paper" id="invoicePaper">
+
+                        <!-- Invoice Header with contact info -->
+                        <div class="inv-header" id="invHeader">
+                            <div class="inv-brand">
+                                <img src="" alt="" class="inv-logo" id="invLogo">
+                                <div class="inv-brand-text">
+                                    <h1 class="inv-business-name" id="invBusinessName"></h1>
+                                    <p class="inv-tagline" id="invTagline"></p>
+                                    <div class="inv-contact-info" id="invContactInfo">
+                                        <!-- Populated by JS: phone, email, address, socials -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="inv-title-badge">
+                                <span>INVOICE</span>
+                            </div>
+                        </div>
+
+                        <!-- Invoice Meta -->
+                        <div class="inv-meta">
+                            <div class="inv-meta-left">
+                                <h4>Bill To:</h4>
+                                <p class="inv-customer-name" id="invCustomerName">—</p>
+                                <p class="inv-customer-phone" id="invCustomerPhone"></p>
+                                <p class="inv-customer-address" id="invCustomerAddress"></p>
+                            </div>
+                            <div class="inv-meta-right">
+                                <div class="inv-meta-row">
+                                    <span class="inv-meta-label">Invoice #</span>
+                                    <span class="inv-meta-value" id="invNumber">INV-0001</span>
+                                </div>
+                                <div class="inv-meta-row">
+                                    <span class="inv-meta-label">Date</span>
+                                    <span class="inv-meta-value" id="invDate"></span>
+                                </div>
+                                <div class="inv-meta-row" id="invDueDateRow" style="display:none;">
+                                    <span class="inv-meta-label">Due Date</span>
+                                    <span class="inv-meta-value" id="invDueDate"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Items Table -->
+                        <div class="inv-items-wrap">
+                            <table class="inv-items-table">
+                                <thead>
+                                    <tr>
+                                        <th class="inv-col-num">#</th>
+                                        <th class="inv-col-desc">Description</th>
+                                        <th class="inv-col-qty">Qty</th>
+                                        <th class="inv-col-price">Unit Price</th>
+                                        <th class="inv-col-total">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="invItemsBody">
+                                    <tr class="inv-item-empty">
+                                        <td colspan="5">No items added yet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Payment Summary -->
+                        <div class="inv-summary">
+                            <div class="inv-summary-table">
+                                <div class="inv-summary-row">
+                                    <span>Subtotal</span>
+                                    <span id="invSubtotal">₦0.00</span>
+                                </div>
+                                <div class="inv-summary-row" id="invWorkmanshipRow" style="display:none;">
+                                    <span>Workmanship</span>
+                                    <span id="invWorkmanship">₦0.00</span>
+                                </div>
+                                <div class="inv-summary-row" id="invDiscountRow" style="display:none;">
+                                    <span>Discount</span>
+                                    <span id="invDiscount">−₦0.00</span>
+                                </div>
+                                <div class="inv-summary-row" id="invDeliveryRow" style="display:none;">
+                                    <span>Delivery Fee</span>
+                                    <span id="invDelivery">₦0.00</span>
+                                </div>
+                                <div class="inv-summary-row" id="invTaxRow" style="display:none;">
+                                    <span>Tax (<span id="invTaxPercent">0</span>%)</span>
+                                    <span id="invTax">₦0.00</span>
+                                </div>
+                                <div class="inv-summary-row inv-grand-total">
+                                    <span>Grand Total</span>
+                                    <span id="invGrandTotal">₦0.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notes -->
+                        <div class="inv-notes" id="invNotesSection" style="display:none;">
+                            <h4><i class="bi bi-info-circle"></i> Notes</h4>
+                            <p id="invNotes"></p>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="inv-footer">
+                            <div class="inv-thank-you">
+                                <p><i class="bi bi-heart-fill"></i> Thank you for your patronage!</p>
+                            </div>
+                            <div class="inv-signature">
+                                <div class="inv-signature-img-wrap" id="invSignatureImgWrap" style="display:none;">
+                                    <img src="" alt="Signature" id="invSignatureImg" class="inv-signature-img">
+                                </div>
+                                <div class="inv-signature-line" id="invSignatureLine"></div>
+                                <p>Authorized Signature</p>
+                            </div>
+                        </div>
+
+                        <!-- Business watermark footer -->
+                        <div class="inv-watermark" id="invWatermark"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════
+         LOADING OVERLAY (for exports)
+    ═══════════════════════════════════════════════════ -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <p class="loading-text" id="loadingText">Generating your invoice…</p>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════
+         TOAST NOTIFICATION
+    ═══════════════════════════════════════════════════ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ═══════════════════════════════════════════════════
+         SCRIPTS
+    ═══════════════════════════════════════════════════ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
